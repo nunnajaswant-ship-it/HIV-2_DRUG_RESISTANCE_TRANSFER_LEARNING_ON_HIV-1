@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software or data, please cite the manuscript below."
-title: "Cross-species transfer learning from HIV-1 to HIV-2 for protease inhibitor resistance prediction: biophysical features and external clinical validation"
+title: "Cross-species transfer learning from HIV-1 to HIV-2 for protease-inhibitor resistance prediction: feasibility, limits, and a coverage audit of rule-based interpretation"
 type: software
 authors:
   - family-names: "Nunna"
@@ -19,10 +19,11 @@ keywords:
   - clinical validation
 repository-code: "https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1"
 abstract: >-
-  A machine-learning framework for HIV-2 protease-inhibitor resistance prediction built by
-  cross-species transfer learning from HIV-1. The model is pre-trained on 5,683 curated HIV-1
-  phenotypic assays, applied zero-shot to HIV-2, and fine-tuned on a 160-row HIV-2 ChEMBL panel.
-  On measured HIV-2 binding affinities it significantly outperforms a Stanford-derived rule-based
-  interpretation (R = 0.7018 vs 0.4724; delta-R = +0.229; P <= 0.001), and it recovers a positive,
-  drug-dependent signal on 2,616 never-seen HIV-2 clinical rows without any clinical label
-  entering training.
+  Machine-learning study of HIV-2 protease-inhibitor resistance prediction. A
+  cross-species transfer model from HIV-1 does not outperform a rule-based
+  interpretation under sequence-grouped cross-validation (R = 0.3789 versus
+  0.4724). On the Raugi 2026 panel of 49 HIV-2 protease clones, a mutation-by-drug
+  interaction Ridge model reaches leave-one-clone-out R = 0.780 (95% CI
+  0.687-0.857) and external R = 0.758 on six patient-derived clones; the official
+  HIV-2EU v4 rule scores 0.556. A coverage audit shows 93.1% of 5,232 clinical
+  rows carry a zero penalty score.

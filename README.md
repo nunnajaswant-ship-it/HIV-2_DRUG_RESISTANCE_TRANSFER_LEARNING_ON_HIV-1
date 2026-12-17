@@ -1,9 +1,16 @@
-# Cross-species transfer learning for HIV-2 protease-inhibitor resistance prediction
+# Cross-species transfer learning from HIV-1 to HIV-2 for protease-inhibitor resistance prediction: feasibility, limits, and a coverage audit of rule-based interpretation
+
+> **CORRECTION (17 Dec 2026).** The earlier 0.7018 vs 0.4724 benchmark was produced by a
+> row-level KFold in which 148/160 test rows had a same-sequence replicate in training.
+> Under sequence-grouped CV the transfer fine-tune reaches 0.3789 (GroupKFold) / 0.5312
+> (leave-one-sequence-out refit) versus 0.4724 for the rule: no superiority. The corrected
+> evidence is in `RESCUE/reanalysis_grouped_cv/` and `RESCUE/reanalysis_raugi/`.
+
 
 Code, curated data, and verified result manifests for the manuscript:
 
-> **Cross-species transfer learning from HIV-1 to HIV-2 for protease inhibitor resistance
-> prediction: biophysical features and external clinical validation**
+> **Cross-species transfer learning from HIV-1 to HIV-2 for protease-inhibitor resistance
+> prediction: feasibility, limits, and a coverage audit of rule-based interpretation**
 > Nunna Jaswanth Sriram — Department of Artificial Intelligence & Engineering,
 > Amrita Vishwa Vidyapeetham, Bengaluru, India.
 
@@ -35,31 +42,35 @@ zero-shot to HIV-2, and then fine-tuned on a 160-row HIV-2 ChEMBL panel. It is e
 **measured** HIV-2 binding affinities and against 2,616 never-seen HIV-2 clinical
 genotype–phenotype rows. No clinical label ever enters training.
 
-## Headline results
+## Headline results (corrected 17 Dec 2026)
 
 | Result | Value |
 |---|---|
-| Within-HIV-1 grouped CV (95% identity) | R = 0.7387 ± 0.0472 |
-| Best zero-shot HIV-1 → HIV-2 transfer (ridge meta-ensemble) | R = 0.5818 |
-| Transfer fine-tune, out-of-fold benchmark (n=160) | **R = 0.7018** (95% CI 0.6246–0.7887) |
-| vs. Stanford-derived rule, **measured phenotypes** | **0.7018 vs 0.4724**, ΔR = +0.229, P(ΔR≤0) = 0.001 |
-| Leave-one-sequence-out jackknife (19 sequences) | model ahead in **100% of folds** (ΔR range +0.160 to +0.264) |
-| Model on rows the rule cannot rank (n=116) | **R = 0.585**, 95% CI 0.296–0.788, P < 0.001 |
-| Clinical benchmark label that is zero (no rule matched) | **93.1%** of 5,232 rows |
-| Mutations in measured panel covered by Stanford-derived rules | **3 of 37** (8.1%) |
-| Mutations covered by the **official HIV-2EU v4** rules | **5 of 37** (13.5%) |
-| Measured panel unscored by official HIV-2EU v4 | **83.1%** (50% because no rule exists for that drug) |
-| Clinical drugs with no HIV-2EU protease rules | **6 of 8** |
+| Within-HIV-1 grouped CV (95% identity) | R = 0.7387 +/- 0.0472 |
+| Zero-shot HIV-1 -> HIV-2 transfer (137 rows) | R = 0.5163 (95% CI 0.400-0.627) |
+| Transfer fine-tune, sequence-grouped CV (5-fold) | R = 0.3789 (95% CI 0.146-0.629) |
+| Transfer fine-tune, leave-one-sequence-out refit | R = 0.5312 (95% CI 0.322-0.737) |
+| Rule comparator (Stanford-derived, 160 rows) | R = 0.4724 |
+| Transfer vs rule, grouped | dR = -0.094 (95% CI -0.255 to 0.120), P(dR<=0) = 0.81 |
+| Transfer vs rule, LOSO refit | dR = +0.059 (95% CI -0.087 to 0.222), P = 0.21 |
+| Raugi 2026 49-clone panel, mutation x drug Ridge, LOSO | **R = 0.780** (95% CI 0.687-0.857) |
+| Same model, external 6 patient-derived clones | **R = 0.758** (n=12) |
+| HIV-2EU v4 rule comparator, Raugi panel | R = 0.556 |
+| Clinical benchmark label that is zero (no rule matched) | 93.1% of 5,232 rows |
+| Mutations in measured panel covered by Stanford-derived rules | 3 of 37 |
+| Mutations covered by the official HIV-2EU v4 rules | 5 of 37 |
+| Measured panel unscored by official HIV-2EU v4 | 83.1% |
+| Clinical drugs with no HIV-2EU protease rules | 6 of 8 |
 | External clinical validation (2,616 never-seen rows) | pooled R = 0.4454, ROC-AUC = 0.927 |
-| Known drug-resistance-mutation concordance | up to r = 0.79 (LPV/r) |
 
-The head-to-head on measured binding affinities is the primary evidence that the transferred
-representation carries information beyond what the existing rule-based interpretation encodes.
-That matters because rule-based interpretation is **sparse** — and this holds for the official
-published HIV-2EU v4 rules, not only our Stanford-derived baseline: HIV-2EU defines no protease
-rules for 6 of 8 clinical drugs, leaves 83.1% of the measured panel unscored, and recognises 5 of
-37 observed mutations, while the clinical benchmark itself scores zero for 93.1% of isolates.
-On the measured rows the rule leaves unranked, the model retains a significant correlation.
+The earlier 0.7018 benchmark was withdrawn (sequence leakage: 148/160 test rows
+had a same-sequence replicate in training under the original row-level KFold).
+Under sequence-grouped CV the transfer fine-tune does not beat the rule
+(0.3789 vs 0.4724); the leave-one-sequence-out refit is likewise not
+significant (0.5312 vs 0.4724). The positive result is on the Raugi 2026 panel:
+a Ridge model on mutation-by-drug interactions reaches LOSO R = 0.780
+(CI 0.687-0.857) and external R = 0.758 on six patient-derived clones, versus
+0.556 for the official HIV-2EU v4 rule.
 
 ## Repository structure
 
@@ -117,7 +128,7 @@ pip install -r requirements.txt
 All paths resolve relative to the repository root, so the checkout can live anywhere.
 
 ```bash
-# 1. Locked external clinical validation (reproduces the 0.7018 benchmark anchor)
+# 1. Locked external clinical validation (v1; see RESCUE/reanalysis_grouped_cv for the corrected benchmark)
 python RESCUE/BENCHMARK/clinical_validation_final.py
 
 # 2. Per-row predictions, integrity-gated against the locked manifest

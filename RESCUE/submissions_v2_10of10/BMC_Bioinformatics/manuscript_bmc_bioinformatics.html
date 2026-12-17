@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sequence-based prediction of HIV-2 protease-inhibitor resistance: a mutation-by-drug interaction model, a sequence-grouped cross-species transfer benchmark, and a coverage audit of rule-based interpretation</title>
+<style>
+@page { size: A4; margin: 25mm 20mm 25mm 20mm; }
+body { font-family: 'Times New Roman', Times, serif; font-size: 11pt; line-height: 1.42; color: #000; max-width: 174mm; margin: 0 auto; padding: 6mm 0; }
+h1 { font-size: 16pt; text-align: left; margin: 0 0 10pt 0; line-height: 1.22; font-weight: bold; }
+h2 { font-size: 12.5pt; margin: 20pt 0 7pt 0; border-bottom: 0.75pt solid #333; padding-bottom: 2pt; page-break-after: avoid; }
+h3 { font-size: 11pt; margin: 14pt 0 5pt 0; font-style: italic; page-break-after: avoid; }
+p { text-align: justify; margin: 0 0 6pt 0; orphans: 2; widows: 2; }
+.article-meta { font-size: 10.5pt; margin: 0 0 4pt 0; text-align: left; }
+.article-meta p { text-align: left; margin: 1pt 0; }
+.rule { border-top: 1.5pt solid #000; margin: 10pt 0 12pt 0; }
+.abstract { font-size: 10.5pt; margin: 6pt 0 10pt 0; }
+.abstract h2 { font-size: 12pt; border-bottom: none; margin: 0 0 6pt 0; }
+.abstract p { margin: 0 0 5pt 0; }
+.keywords { font-size: 10.5pt; margin: 8pt 0 0 0; }
+.keywords p { text-align: left; margin: 0; }
+.tblock { margin: 12pt 0; page-break-inside: avoid; break-inside: avoid; }
+.tcap { font-size: 9pt; line-height: 1.32; text-align: justify; margin: 0 0 4pt 0; }
+.tnote { font-size: 8.5pt; line-height: 1.3; text-align: left; margin: 3pt 0 0 0; }
+table { border-collapse: collapse; width: 174mm; font-size: 8.3pt; line-height: 1.22; }
+th, td { border: 0.6pt solid #555; padding: 2.4pt 3.2pt; text-align: center; vertical-align: top; }
+th { background: #eceff1; font-weight: bold; }
+td.l, th.l { text-align: left; }
+.refs p { font-size: 9pt; line-height: 1.28; text-align: left; margin: 0 0 3pt 0; padding-left: 16pt; text-indent: -16pt; }
+.decl h3 { font-style: normal; font-weight: bold; font-size: 10.5pt; margin: 10pt 0 3pt 0; }
+.small { font-size: 9pt; }
+</style>
+</head>
+<body>
+
+<h1>Sequence-based prediction of HIV-2 protease-inhibitor resistance: a mutation-by-drug interaction model, a sequence-grouped cross-species transfer benchmark, and a coverage audit of rule-based interpretation</h1>
+
+<div class="article-meta">
+<p><strong>Nunna Jaswanth Sriram</strong><sup>1,*</sup></p>
+<p><sup>1</sup> Department of Artificial Intelligence &amp; Engineering, Amrita Vishwa Vidyapeetham, Bengaluru, India</p>
+<p>* Corresponding author: bl.sc.u4aie24029@bl.students.amrita.edu</p>
+<p><strong>Article type:</strong> Research article</p>
+</div>
+
+<div class="rule"></div>
+
+<div class="abstract">
+<h2>Abstract</h2>
+
+<p><strong>Background.</strong> HIV-2 protease-inhibitor resistance is interpreted with expert rules derived largely from HIV-1 data, and the extent of HIV-2 sequence space that these rules leave unscored has not been quantified. We evaluated sequence-based prediction of HIV-2 protease-inhibitor resistance by cross-species transfer and by a mutation-by-drug interaction model on measured phenotypes, alongside a coverage audit of rule-based interpretation.</p>
+
+<p><strong>Results.</strong> Within-HIV-1 grouped cross-validation reached R = 0.7387 &plusmn; 0.0472, and zero-shot transfer to a 137-row HIV-2 ChEMBL panel reached R = 0.5163 (95% CI [0.400, 0.627]). The initial transfer fine-tune benchmark used row-level cross-validation and leaked: 148/160 test rows (92.5%) had a same-sequence replicate in training. Under sequence-grouped cross-validation the fine-tune reached R = 0.3789 (CI [0.146, 0.629]) and, with leave-one-sequence-out refitting, R = 0.5312 (CI [0.322, 0.737]); neither exceeded a Stanford-derived rule (R = 0.4724; grouped difference &minus;0.0935, CI [&minus;0.255, 0.120]; leave-one-sequence-out difference +0.0588, CI [&minus;0.087, 0.222]), so no superiority is claimed. On the Raugi 2026 panel (49 clones, 98 darunavir and lopinavir measurements), a Ridge model with 20 mutation indicators, a drug indicator and 20 mutation &times; drug interactions reached leave-one-clone-out R = 0.780 (CI [0.687, 0.857]), against 0.653 for an additive model and 0.556 for the HIV-2EU v4 rule; external validation on 6 patient-derived clones (12 measurements) gave R = 0.758. Rule coverage was sparse: 93.1% of 5,232 clinical rows had a penalty score of zero, and HIV-2EU v4 left 83.1% of a 160-row measured panel unscored, recognised 5 of 37 mutations and defined no protease rule for 6 of 8 drugs. On 2,616 clinical rows the transfer model reached R = 0.4454 (ROC-AUC 0.9267), reported as secondary.</p>
+
+<p><strong>Conclusions.</strong> On small HIV-2 panels, mutation-by-drug interaction models predict measured resistance and external patient-derived phenotypes better than sparse rules, whereas the apparent advantage of cross-species transfer over rules disappears under sequence-grouped evaluation. Rule-based interpretation is silent on most HIV-2 sequence space. Prospective validation on natural isolates is required.</p>
+</div>
+
+<div class="keywords">
+<p><strong>Keywords:</strong> HIV-2; protease inhibitor resistance; machine learning; cross-species transfer; sequence-grouped cross-validation; data leakage; rule-based interpretation; HIV-2EU</p>
+</div>
+
+<!-- ================= BACKGROUND ================= -->
+<h2>1 Background</h2>
+
+<p>HIV-2 is a substantial cause of HIV disease in West Africa, where treatment options are narrower than for HIV-1 and access to resistance testing is limited [1,2]. The HIV-2 protease is intrinsically less susceptible to several protease inhibitors (PIs), and acquired resistance follows characteristic pathways, including a four-residue determinant of differential PI susceptibility between HIV-1 and HIV-2 (PR&Delta;4) [3]; archived PI resistance mutations have also been detected in ART-naive individuals [4]. Because HIV-2 is less prevalent and less frequently sequenced than HIV-1, genotype-based interpretation has to operate on sparse and unevenly distributed evidence [2].</p>
+
+<p>Resistance interpretation for HIV-2 is rule-based. The Stanford HIV Drug Resistance Database (HIVDB) algorithms [5] and the dedicated HIV-2EU system [6] encode expert-curated mutation&ndash;drug rules derived largely from HIV-1 data. Such a rule table returns a penalty when a named mutation is present and zero otherwise. A penalty of zero is read clinically as susceptibility, but it also describes every substitution the table does not list, and the two meanings are not distinguished in the output. How much of HIV-2 sequence space falls into the second category has not, to our knowledge, been quantified.</p>
+
+<p>Machine learning for drug-resistance prediction has concentrated on HIV-1. Deep and classical models have been benchmarked on HIV-1 protease data [7,8], ensemble systems have been trained on large HIV-1 clinical isolate collections [9], and dataset construction and feature representation materially change reported performance [10]. Protein language model embeddings have recently been benchmarked for HIV-1 resistance prediction [11]. Transfer learning has been applied within HIV-1, for example to carry genotypic signal from well-resourced to less-resourced populations [12], but we are not aware of a published cross-species transfer model from HIV-1 to HIV-2 or of a published machine-learning predictor of HIV-2 protease-inhibitor resistance.</p>
+
+<p>The two proteases diverge extensively in sequence yet share a closely similar fold: the HIV-2 protease structures 3S45 (with amprenavir, 1.51 &Aring;) and 3EBZ (with darunavir, 1.20 &Aring;) show the canonical retroviral protease architecture, and C&alpha; fold conservation between HIV-1 and HIV-2 proteases is 1.09 &Aring; over 198 C&alpha; atoms [13]. This asymmetry, a divergent surface around a conserved active site, is what makes sequence-based cross-species modelling plausible and, at the same time, what bounds it.</p>
+
+<p>This study reports a leakage-corrected, sequence-based analysis of HIV-2 protease-inhibitor resistance with three parts. First, we benchmark cross-species transfer from HIV-1 to HIV-2 on measured binding free energy and show that an earlier apparent advantage over rule-based interpretation was an artefact of row-level cross-validation, with no superiority under sequence-grouped evaluation. Second, we develop and validate a mutation-by-drug interaction model on the Raugi 2026 panel of site-directed HIV-2 protease mutants, compared against additive and rule-based baselines. Third, we audit how much of HIV-2 sequence space rule-based interpretation actually covers, using both a Stanford-derived engine and the official HIV-2EU v4 rules.</p>
+
+<!-- ================= METHODS ================= -->
+<h2>2 Methods</h2>
+
+<h3>2.1 Data sources and evaluation panels</h3>
+
+<p><strong>HIV-1 training corpus.</strong> The HIV-1 training corpus comprises 5,683 phenotype assay rows over 1,882 unique protease sequences and 4 PIs, curated from the Stanford HIVDB phenotypic data [5]; non-measurement records identified in the source extract were excluded before modelling. IC50 values in nM were converted to molar units and then to binding free energy &Delta;G = RT ln(c), with a single fixed RT convention applied to every panel (see Availability of data and materials for code). Within-species cross-validation used GroupKFold with 95%-identity sequence clusters as groups, so that near-identical sequences were never split across folds.</p>
+
+<p><strong>HIV-2 ChEMBL panel.</strong> HIV-2 protease&ndash;phenotype data were curated from ChEMBL (targets CHEMBL380 and CHEMBL5074), yielding 321 rows over 19 unique sequences. Two subsets are used: a 137-row panel for zero-shot evaluation and a 160-row four-drug panel for the transfer fine-tune. The 160-row panel contains 40 rows per drug for the four PIs common to both species (atazanavir, darunavir, lopinavir and saquinavir) and combines 68 IC50, 68 IC90, 12 EC50 and 12 ratio-EC50 rows; an IC50-only subset comprises 68 rows over 17 sequences. Sequences were aligned to the HIV-2 ROD reference in the standard protease frame.</p>
+
+<p><strong>HIV-2 clinical cohort.</strong> The clinical cohort contains 5,232 HIVDB penalty-score rows across 8 PIs from 654 sequence entries (653 unique sequences). No clinical label entered any model. The four-drug subset matching the ChEMBL panel (atazanavir, darunavir, lopinavir and saquinavir) comprises 2,616 rows and is used for secondary validation only.</p>
+
+<p><strong>Raugi 2026 panel.</strong> The Raugi 2026 panel [14] comprises 49 engineered HIV-2 clones on the ROD9 backbone (20 single, 25 double and 4 triple mutants) covering 20 mutation types, with 98 measured rows: 49 darunavir (DRV) and 49 lopinavir (LPV) EC50 values. Each EC50 was converted to &Delta;G with the same relation as above.</p>
+
+<p><strong>Patient-derived external set.</strong> Six patient-derived engineered clones from the same study (H2A059, H2A064, H2A075, H2A099, H2A109 and H2A124; 12 measured values, DRV and LPV EC50) formed an external validation set. These clones were not part of the 49-clone panel and were not used for model fitting or selection. Table 1 summarises the datasets and evaluation panels.</p>
+
+<div class="tblock">
+<p class="tcap"><strong>Table 1. Datasets and evaluation panels.</strong> Rows and unique units are given as reported for each panel. The four-drug clinical subset is a restriction of the 5,232-row clinical cohort to the drugs shared with the ChEMBL panel and is not an independent dataset. The 160-row ChEMBL panel is a subset of the 321-row ChEMBL extract over the same 19 unique sequences. PIs: protease inhibitors.</p>
+<table>
+<tr><th class="l">Dataset or panel</th><th class="l">Source</th><th>PIs</th><th>Rows</th><th class="l">Unique units</th><th class="l">Use</th></tr>
+<tr><td class="l">HIV-1 training corpus</td><td class="l">Stanford HIVDB [5]</td><td>4</td><td>5,683</td><td class="l">1,882 sequences</td><td class="l">Within-HIV-1 grouped cross-validation; source of zero-shot transfer models</td></tr>
+<tr><td class="l">HIV-2 ChEMBL extract</td><td class="l">ChEMBL CHEMBL380/CHEMBL5074</td><td>&mdash;</td><td>321</td><td class="l">19 sequences</td><td class="l">Source pool for the HIV-2 panels</td></tr>
+<tr><td class="l">HIV-2 ChEMBL zero-shot panel</td><td class="l">ChEMBL</td><td>&mdash;</td><td>137</td><td class="l">&mdash;</td><td class="l">Zero-shot cross-species evaluation</td></tr>
+<tr><td class="l">HIV-2 ChEMBL four-drug panel</td><td class="l">ChEMBL</td><td>4</td><td>160 (40 per drug)</td><td class="l">19 sequences</td><td class="l">Transfer fine-tune; grouped evaluation; rule comparator; coverage audit</td></tr>
+<tr><td class="l">HIV-2 clinical cohort</td><td class="l">Stanford HIVDB / curated HIV-2 sequences</td><td>8</td><td>5,232</td><td class="l">654 entries (653 unique)</td><td class="l">Coverage audit; source of the secondary clinical subset</td></tr>
+<tr><td class="l">HIV-2 clinical four-drug subset</td><td class="l">Stanford HIVDB / curated HIV-2 sequences</td><td>4</td><td>2,616</td><td class="l">654 entries (653 unique)</td><td class="l">Secondary clinical validation</td></tr>
+<tr><td class="l">Raugi 2026 panel</td><td class="l">Raugi et al. [14]</td><td>2 (DRV, LPV)</td><td>98 (49 DRV + 49 LPV)</td><td class="l">49 clones: 20 single, 25 double, 4 triple mutants; 20 mutation types</td><td class="l">Mutation-by-drug interaction model; rule comparators</td></tr>
+<tr><td class="l">Patient-derived external set</td><td class="l">Raugi et al. [14]</td><td>2 (DRV, LPV)</td><td>12</td><td class="l">6 clones</td><td class="l">External validation</td></tr>
+</table>
+<p class="tnote">The 160-row ChEMBL panel combines 68 IC50, 68 IC90, 12 EC50 and 12 ratio-EC50 rows; its IC50-only subset comprises 68 rows over 17 sequences. The six external clones are H2A059, H2A064, H2A075, H2A099, H2A109 and H2A124.</p>
+</div>
+
+<h3>2.2 Sequence representation and models</h3>
+
+<p><strong>Species-independent physicochemical representation.</strong> For the cross-species analysis, each protease sequence was represented by per-residue physicochemical descriptors from three published amino-acid property families: Hellberg Z-scales [15], Kidera factors [16] and VHSE scales [17], augmented with sequence-level summary statistics and scaled with the HIV-1-derived scaler. These values are properties of the amino acid itself and are therefore on the same scale in HIV-1 and HIV-2.</p>
+
+<p><strong>Within-HIV-1 and zero-shot models.</strong> Per-drug random forest regressors [18] were trained on the HIV-1 corpus and evaluated by grouped cross-validation, giving the within-HIV-1 reference correlation. The frozen HIV-1 models were then applied without any HIV-2 label to the 137-row HIV-2 ChEMBL panel to measure zero-shot transfer.</p>
+
+<p><strong>Cross-species transfer fine-tune.</strong> For each drug, the frozen HIV-1 model's prediction on the HIV-2 sequences was appended as a single meta-feature to the HIV-2 physicochemical descriptor vector, and a per-drug random forest was fitted on the augmented matrix. As an ablation, the same protocol was run with the physicochemical descriptors alone (no HIV-1 meta-feature).</p>
+
+<p><strong>Mutation-by-drug interaction model.</strong> On the Raugi 2026 panel, each clone was encoded by binary indicators for the 20 mutation types observed in the panel, a binary drug indicator (LPV versus DRV) and 20 mutation-by-drug interaction terms, giving 41 features in total. Mutation indicators were derived from the sequences alone; no feature used a measured value. The regression target was &Delta;G derived from EC50, and the estimator was Ridge regression (alpha 0.1) [19].</p>
+
+<p><strong>Software.</strong> Analyses used Python with NumPy, pandas, SciPy and scikit-learn [20].</p>
+
+<h3>2.3 Evaluation protocols, leakage correction and rule comparators</h3>
+
+<p><strong>Correction of the transfer split.</strong> An initial version of the transfer fine-tune benchmark pooled out-of-fold predictions from a row-level KFold over the 160-row panel. Because multiple assay rows can share the same protease sequence, a row-level split can place an identical sequence in both the training and the test fold. We audited the split by counting, for each test row, whether the identical protease sequence occurred in its training fold. All estimates derived from the row-level split were withdrawn; no performance estimate from that split is reported in this article. Corrected estimates use two sequence-grouped protocols applied to the same data and model: (i) GroupKFold(5) by sequence, with the out-of-fold predictions pooled across drugs; and (ii) leave-one-sequence-out with refitting of the model for each held-out sequence.</p>
+
+<p><strong>Rule comparators.</strong> Two rule-based comparators were implemented. The first is a Stanford-derived penalty engine that re-implements the published HIV-2 single- and combination-mutation penalty tables; it was applied to the 160-row ChEMBL panel, and also to the Raugi 2026 panel using the HIV-1 residue names under which its entries are defined. The second is the official HIV-2EU v4 protease rule set [6], which defines protease rules for darunavir (I50V; I54M; I84V plus L90M) and lopinavir (V47A; I54M; at least two of I82F, I84V and L90M) and no protease rules for the remaining drugs; on the Raugi panel it was scored as a binary rule-positive flag by point-biserial correlation with measured &Delta;G.</p>
+
+<p><strong>Evaluation of the Raugi model.</strong> Performance on the Raugi panel was evaluated by leave-one-clone-out cross-validation, in which all measured rows of a clone (both drugs) are held out together, and by GroupKFold(5) by clone, pooled across the two drugs and reported per drug. An additive-only model (mutation indicators plus drug indicator, without interaction terms) was fitted as a comparator. Uncertainty for the leave-one-clone-out estimate was assessed with a clone-level bootstrap 95% percentile interval, a drop-one-clone influence analysis, and a permutation test that permuted whole-clone label blocks. The model fitted on the 49-clone panel was applied without refitting to the 6-clone patient-derived external set (12 measured values).</p>
+
+<h3>2.4 Coverage audit and secondary clinical validation</h3>
+
+<p><strong>Coverage audit.</strong> Rule coverage was quantified in the 5,232-row clinical cohort and in the 160-row measured ChEMBL panel. We counted the clinical rows with a penalty score of zero overall and per drug, the number of distinct mutation alleles in the measured panel, the number recognised by each rule set, the fraction of measured rows scored zero by the Stanford-derived engine, the fraction of measured rows left unscored by HIV-2EU v4, and the number of clinical drugs for which HIV-2EU v4 defines no protease rule.</p>
+
+<p><strong>Secondary clinical validation.</strong> The deployment transfer model, trained on the 160-row ChEMBL panel with no clinical label, was applied to the 2,616-row four-drug clinical subset and compared with the same-space zero-shot model (no HIV-2 fine-tuning). Agreement with the Stanford HIVDB penalty score was measured by Pearson R, Spearman rho, RMSE and ROC-AUC for resistant versus susceptible classification. Because the same 654 sequence entries contribute one row per drug, pooled P values are not interpreted literally; an exclusion analysis removed sequences shared with the ChEMBL panel (leaving n = 2,600).</p>
+
+<!-- ================= RESULTS ================= -->
+<h2>3 Results</h2>
+
+<h3>3.1 Within-HIV-1 performance and zero-shot transfer</h3>
+
+<p>Within-HIV-1 grouped cross-validation, with 95%-identity clusters as groups, gave R = 0.7387 &plusmn; 0.0472. Applying the frozen HIV-1 models to the 137-row HIV-2 ChEMBL panel without any HIV-2 training data (zero-shot) gave R = 0.5163 (95% CI [0.400, 0.627]), Spearman &rho; = 0.5247 and RMSE = 1.599. A positive zero-shot correlation shows that sequence-derived physicochemical signal transfers across the species boundary; it does not by itself establish usefulness relative to rule-based interpretation.</p>
+
+<h3>3.2 Leakage correction and the sequence-grouped transfer benchmark</h3>
+
+<p>An initial version of the transfer fine-tune benchmark split the 160-row four-drug panel by row (row-level KFold). An audit of that split showed that 148 of the 160 test rows (92.5%) had a same-sequence replicate in their training fold: the panel contains 160 rows over only 19 unique sequences, and its four assay types (68 IC50, 68 IC90, 12 EC50 and 12 ratio-EC50 rows) repeat the same sequences within a drug. Because a model could thus be evaluated on a sequence it had already seen, all estimates from that split, including a previously reported comparison against rule-based interpretation, were withdrawn and are not reported in this article.</p>
+
+<p>Re-evaluated with the same data and model but with sequence-grouped splits, the transfer fine-tune reached R = 0.3789 (95% CI [0.146, 0.629]) under GroupKFold(5) by sequence and R = 0.5312 (95% CI [0.322, 0.737]) under leave-one-sequence-out with refitting (Table 2). Without the HIV-1 meta-feature, the physicochemical model alone reached 0.3729 (grouped) and 0.5344 (leave-one-sequence-out), so the HIV-1 meta-feature adds no measurable advantage over the physicochemical model alone at this sample size.</p>
+
+<p>Against the Stanford-derived rule comparator on the same 160 rows (R = 0.4724), the grouped fine-tune was not superior: &Delta;R = &minus;0.0935 (95% CI [&minus;0.255, 0.120]; P(&Delta;R &le; 0) = 0.81). Under leave-one-sequence-out with refitting the difference was &Delta;R = +0.0588 (95% CI [&minus;0.087, 0.222]; P = 0.21), with the model above the rule on 1 of 4 drugs only. Once sequence replicates are no longer shared between training and test folds, therefore, the transfer fine-tune and the rule comparator are not distinguishable on this panel, and no superiority claim is made.</p>
+
+<div class="tblock">
+<p class="tcap"><strong>Table 2. Cross-species transfer benchmark under sequence-grouped resampling.</strong> n = 160 rows (four drugs, 40 rows per drug; 19 unique sequences). Grouped: GroupKFold(5) by sequence, out-of-fold predictions pooled across drugs. LOSO: leave-one-sequence-out with refitting. Rule: Stanford-derived re-implementation of the published HIV-2 penalty tables applied to the same 160 rows. Intervals are 95% sequence-clustered bootstrap intervals; &Delta;R and P values for the model-versus-rule comparison use a sequence-clustered paired bootstrap.</p>
+<table>
+<tr><th class="l">Evaluation</th><th>Pearson R</th><th class="l">95% CI; model versus rule</th></tr>
+<tr><td class="l">Transfer fine-tune (physicochemical + HIV-1 meta-feature), GroupKFold(5) by sequence</td><td><strong>0.3789</strong></td><td class="l">[0.146, 0.629]</td></tr>
+<tr><td class="l">Transfer fine-tune, leave-one-sequence-out with refit</td><td><strong>0.5312</strong></td><td class="l">[0.322, 0.737]</td></tr>
+<tr><td class="l">Physicochemical only (no HIV-1 meta-feature), grouped</td><td>0.3729</td><td class="l">&mdash;</td></tr>
+<tr><td class="l">Physicochemical only (no HIV-1 meta-feature), leave-one-sequence-out</td><td>0.5344</td><td class="l">&mdash;</td></tr>
+<tr><td class="l">Rule comparator (Stanford-derived), same 160 rows</td><td>0.4724</td><td class="l">&mdash;</td></tr>
+<tr><td class="l">&Delta;R (grouped fine-tune &minus; rule)</td><td>&minus;0.0935</td><td class="l">[&minus;0.255, 0.120]; P(&Delta;R &le; 0) = 0.81</td></tr>
+<tr><td class="l">&Delta;R (leave-one-sequence-out fine-tune &minus; rule)</td><td>+0.0588</td><td class="l">[&minus;0.087, 0.222]; P = 0.21; model above rule on 1 of 4 drugs</td></tr>
+</table>
+</div>
+
+<h3>3.3 A mutation-by-drug interaction model on the Raugi 2026 panel</h3>
+
+<p>The ChEMBL panel is small (19 unique sequences), and at that sample size neither transfer nor the Stanford-derived rule attains a high correlation. A larger, coherent measured panel was available from Raugi et al. [14]: 49 HIV-2 clones on the ROD9 backbone (20 single, 25 double and 4 triple mutants) covering 20 mutation types, each measured against darunavir and lopinavir, for 98 measured rows.</p>
+
+<p>A Ridge model (alpha 0.1) using 20 mutation indicators, a drug indicator and 20 mutation-by-drug interactions (41 features) was evaluated by leave-one-clone-out cross-validation. The pooled correlation between predicted and measured &Delta;G was R = 0.780 (clone bootstrap 95% CI [0.687, 0.857]; permutation P = 0.0005), with DRV R = 0.8083 and LPV R = 0.7084; GroupKFold(5) by clone gave 0.7708, and dropping any single clone gave values between 0.764 and 0.803 (Table 3). An additive-only model without interaction terms reached R = 0.653, indicating that drug-specific mutation effects contribute to the fit.</p>
+
+<p>On the same panel the comparators were lower. The HIV-2EU v4 protease rules [6], applied as a binary rule-positive flag, correlated with measured &Delta;G at R = 0.556 pooled (DRV 0.573; LPV 0.565) and flagged 16 of 49 DRV and 17 of 49 LPV clones. The Stanford-derived table, whose residue names follow HIV-1, scored R = 0.4088 and was nonzero for 41 of 98 rows. The interaction model was then applied without refitting to 6 patient-derived clones from the same study (H2A059, H2A064, H2A075, H2A099, H2A109 and H2A124; 12 measured values), where it reached R = 0.758 (DRV 0.666; LPV 0.904).</p>
+
+<div class="tblock">
+<p class="tcap"><strong>Table 3. Mutation-by-drug interaction model on the Raugi 2026 HIV-2 panel.</strong> Panel: 49 clones (20 single, 25 double and 4 triple mutants), 20 mutation types, 98 measured rows (49 DRV and 49 LPV EC50 values). Model: Ridge regression (alpha 0.1) on 20 mutation indicators, a drug indicator and 20 mutation-by-drug interactions (41 features). External validation: 6 patient-derived clones, 12 measured values, with the model fitted on the 49-clone panel only. Rule comparators were evaluated on the same 49-clone panel.</p>
+<table>
+<tr><th class="l">Evaluation or comparator</th><th>Pooled R</th><th>DRV R</th><th>LPV R</th></tr>
+<tr><td class="l"><strong>Leave-one-clone-out (main evaluation)</strong></td><td><strong>0.780</strong> (95% CI [0.687, 0.857])</td><td><strong>0.8083</strong></td><td><strong>0.7084</strong></td></tr>
+<tr><td class="l">GroupKFold(5) by clone</td><td>0.7708</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="l">Additive-only model (no interaction terms)</td><td>0.653</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="l">HIV-2EU v4 rule (binary rule-positive flag)</td><td>0.556</td><td>0.573</td><td>0.565</td></tr>
+<tr><td class="l">Stanford-derived table (HIV-1 residue names)</td><td>0.4088</td><td>&mdash;</td><td>&mdash;</td></tr>
+<tr><td class="l">External: 6 patient-derived clones (n = 12)</td><td>0.758</td><td>0.666</td><td>0.904</td></tr>
+</table>
+<p class="tnote">Leave-one-clone-out: permutation P = 0.0005; drop-one-clone range 0.764&ndash;0.803. HIV-2EU v4 flagged 16/49 DRV and 17/49 LPV clones. The Stanford-derived table was nonzero for 41/98 rows. DRV: darunavir; LPV: lopinavir.</p>
+</div>
+
+<h3>3.4 Rule-based interpretation is silent on most HIV-2 sequence space</h3>
+
+<p>The coverage audit (Table 4) shows where rule-based interpretation has no information. In the 5,232-row, eight-drug clinical cohort, 93.1% of rows carry a penalty score of zero (4,870/5,232; range 91.3&ndash;96.9% across drugs). Because a zero penalty is also the output for any mutation absent from the rule table, the clinical target is, for the overwhelming majority of rows, a record that no rule matched.</p>
+
+<p>The measured ChEMBL panel contains 37 distinct mutation alleles. The Stanford-derived engine recognises 3 of the 37 and scores zero on 72.5% of the 160-row panel. The official HIV-2EU v4 rules recognise 5 of the 37, leave 83.1% of the measured panel unscored, and define no protease rule for 6 of the 8 clinical drugs. Where a rule is absent or unmatched, the output is zero, which reads as susceptibility but encodes absence of knowledge.</p>
+
+<div class="tblock">
+<p class="tcap"><strong>Table 4. Coverage of rule-based HIV-2 interpretation.</strong> Clinical cohort: 5,232 penalty-score rows across 8 PIs. Measured panel: 160-row four-drug HIV-2 ChEMBL panel with 37 distinct mutation alleles. A score of zero denotes that no rule matched, which is indistinguishable from susceptibility in the output.</p>
+<table>
+<tr><th class="l">Quantity</th><th class="l">Value</th></tr>
+<tr><td class="l">Clinical cohort rows with penalty score zero</td><td class="l"><strong>93.1%</strong> (4,870/5,232; 91.3&ndash;96.9% per drug)</td></tr>
+<tr><td class="l">Distinct mutation alleles in the measured panel</td><td class="l">37</td></tr>
+<tr><td class="l">Mutations recognised by the Stanford-derived table</td><td class="l">3 of 37</td></tr>
+<tr><td class="l">Measured rows with Stanford-derived score zero</td><td class="l">72.5% (160-row panel)</td></tr>
+<tr><td class="l">Mutations recognised by HIV-2EU v4</td><td class="l">5 of 37</td></tr>
+<tr><td class="l">Measured rows unscored by HIV-2EU v4</td><td class="l"><strong>83.1%</strong></td></tr>
+<tr><td class="l">Clinical drugs with no HIV-2EU v4 protease rule</td><td class="l">6 of 8</td></tr>
+</table>
+</div>
+
+<h3>3.5 Secondary clinical-cohort validation</h3>
+
+<p>On the 2,616-row four-drug clinical subset (654 entries; 653 unique sequences) the deployed transfer model, which never saw a clinical label, reached pooled R = 0.4454 (95% CI [0.382, 0.500]; Spearman &rho; = 0.3388; RMSE = 13.62; ROC-AUC = 0.9267; n = 2,616) against the Stanford HIVDB penalty score (Table 5). The same-space zero-shot model reached pooled R = 0.2468 and ROC-AUC = 0.9648 and correlated more strongly within every drug, so no per-drug clinical superiority is claimed; the pooled difference (&Delta;R = +0.1986) is a between-drug calibration effect rather than a within-drug accuracy gain. Excluding sequences shared with the ChEMBL panel left n = 2,600 rows and R = 0.4507.</p>
+
+<p>This analysis is secondary and its target is a rule-derived, zero-inflated score that is zero for 93.1% of clinical rows; it therefore demonstrates transfer of a drug-dependent signal rather than benchmark-grade accuracy, and it is not comparable with the measured-phenotype results above.</p>
+
+<div class="tblock">
+<p class="tcap"><strong>Table 5. Secondary clinical validation on the four-drug HIV-2 clinical subset.</strong> Clinical target: Stanford HIVDB penalty score (zero for 93.1% of the 5,232-row cohort). Neither model saw any clinical label. The same-space zero-shot model uses no HIV-2 fine-tuning. Both models were evaluated on the same 2,616 rows (654 sequence entries).</p>
+<table>
+<tr><th class="l">Metric</th><th>Transfer model</th><th>Same-space zero-shot</th></tr>
+<tr><td class="l">Rows</td><td>2,616</td><td>2,616</td></tr>
+<tr><td class="l">Pearson R [95% CI]</td><td><strong>0.4454</strong> [0.382, 0.500]</td><td>0.2468</td></tr>
+<tr><td class="l">Spearman &rho;</td><td>0.3388</td><td>&mdash;</td></tr>
+<tr><td class="l">RMSE</td><td>13.62</td><td>&mdash;</td></tr>
+<tr><td class="l">ROC-AUC</td><td><strong>0.9267</strong></td><td>0.9648</td></tr>
+<tr><td class="l">&Delta;R (transfer &minus; zero-shot)</td><td colspan="2">+0.1986</td></tr>
+<tr><td class="l">Exclusion analysis (n = 2,600)</td><td colspan="2">R = 0.4507</td></tr>
+</table>
+<p class="tnote">Zero-shot was higher within every drug; no per-drug clinical superiority of the transfer model is claimed. Pooled rows reuse the same 654 sequence entries across drugs and are therefore not independent.</p>
+</div>
+
+<!-- ================= DISCUSSION ================= -->
+<h2>4 Discussion</h2>
+
+<h3>4.1 Principal findings</h3>
+
+<p>Three findings carry this study. First, on the 49-clone Raugi 2026 panel a mutation-by-drug interaction Ridge model predicts measured DRV and LPV susceptibility with leave-one-clone-out R = 0.780 and validates on 6 patient-derived clones externally (R = 0.758), exceeding an additive model (0.653) and the HIV-2EU v4 binary rule (0.556). Second, cross-species transfer from HIV-1 physicochemical descriptors carries real signal within HIV-1 (0.7387) and zero-shot into HIV-2 (0.5163), but after correcting a row-level leakage in which 148/160 test rows (92.5%) had a same-sequence replicate in training, the transfer fine-tune (0.3789 grouped; 0.5312 leave-one-sequence-out) is not distinguishable from a Stanford-derived rule (0.4724), and the HIV-1 meta-feature adds no measurable advantage over the physicochemical model alone. Third, rule-based interpretation is silent on most HIV-2 sequence space: 93.1% of clinical rows score zero, and HIV-2EU v4 leaves 83.1% of the measured panel unscored while recognising 5 of 37 mutations and defining no protease rule for 6 of 8 drugs.</p>
+
+<h3>4.2 The leakage correction and what it changes</h3>
+
+<p>An earlier version of this analysis reported a large transfer advantage over the rule. That estimate came from a row-level split of a 160-row panel built from 19 unique sequences; with 19 sequences but multiple assay rows per sequence per drug, a row-level split places replicates of the same sequence in training and test. The audit quantified the overlap (148/160 rows, 92.5%), and the sequence-grouped reanalysis removed it, giving a grouped correlation below the rule and a leave-one-sequence-out correlation slightly above it with an interval spanning zero, an advantage on 1 of 4 drugs only, and P = 0.21. We report the corrected numbers and draw the conservative conclusion: on this panel, sequence-based cross-species transfer and a Stanford-derived rule are not distinguishable. The diagnostic is general: without sequence-grouped splitting, any small panel with repeated (sequence, drug) rows will produce optimistic performance, and the check should be applied whenever panels of this size are benchmarked.</p>
+
+<h3>4.3 Why the interaction model fits the Raugi panel</h3>
+
+<p>The Raugi panel differs from the ChEMBL panel in a way that suits a different model class. It is a designed mutational library: few mutation types (20) across 49 clones, each measured against two drugs (DRV and LPV), so the task is to learn drug-specific effects from combinations of mutations seen elsewhere in the panel. A linear model with mutation indicators and mutation-by-drug interactions captures this structure with 41 features, and leave-one-clone-out cross-validation tests generalisation to new combinations of seen mutations. Drug-specific mutation effects have been described for HIV-2 protease inhibitors [14], and the gap between the interaction model (0.780) and the additive model (0.653) quantifies their contribution here. The external validation on 6 patient-derived clones (0.758) shows that the fitted effects extend beyond the 49 training clones, although that set is small and shares the same backbone.</p>
+
+<h3>4.4 The coverage gap and the meaning of a zero score</h3>
+
+<p>A rule-based interpretation is a lookup over a finite vocabulary: it returns a penalty when a listed mutation is present and zero otherwise. The audit shows that the vocabulary is small relative to observed HIV-2 variation (3 of 37 alleles for the Stanford-derived table; 5 of 37 for HIV-2EU v4), that HIV-2EU v4 defines protease rules for only darunavir and lopinavir among the eight clinical drugs, and that the clinical penalty score is zero for 93.1% of rows. A zero therefore conflates two states, no resistance mutation detected and no rule covering the variant, and a predictor evaluated only against the penalty score is, for most rows, scored against a zero. Two implications follow. For interpretation, rule silence should be reported as such rather than as susceptibility. For benchmarking, measured phenotypes are the stronger target, and the clinical penalty score is a secondary, rule-derived target, as treated here.</p>
+
+<h3>4.5 Structural context</h3>
+
+<p>The HIV-2 protease structures 3S45 (amprenavir, 1.51 &Aring;) and 3EBZ (darunavir, 1.20 &Aring;) show the canonical retroviral protease fold, and C&alpha; fold conservation between HIV-1 and HIV-2 proteases is 1.09 &Aring; over 198 C&alpha; atoms [13]. This conserved fold, in particular a conserved active site, is consistent with the zero-shot signal and with the performance of mutation-level models; the divergent surface, however, bounds how far a model trained on HIV-1 sequence context can be pushed. Structural descriptors were not used as predictors in the analyses reported here.</p>
+
+<h3>4.6 Limitations</h3>
+
+<p>Several limitations bound these conclusions. The main measured-phenotype model rests on a single laboratory's site-directed mutant panel built on the ROD9 backbone (49 clones; 20 single, 25 double and 4 triple mutants), so it tests new combinations of mutations already represented in the panel rather than natural sequence variation. The external set is small (6 engineered patient-derived clones; 12 measurements) and shares the same backbone; no natural HIV-2 isolates were tested, and generalisation to circulating HIV-2 lineages is untested. Sample sizes are small throughout: the ChEMBL panel contains 19 unique sequences (n = 19) and the Raugi panel 49 clones (n = 49); the transfer results rest on the 160-row panel over 19 unique sequences, and the ChEMBL extract also defines an IC50-only subset of 68 rows over 17 sequences. Only DRV and LPV have measured phenotypes in the Raugi panel, so the interaction model has not been tested for other protease inhibitors. Rule-based comparators are fragile: the Stanford-derived engine is a re-implementation of published tables rather than the official tool, its HIV-1 residue nomenclature scores 41 of 98 Raugi rows nonzero, and the HIV-2EU v4 comparison depends on how its rules are collapsed to a binary flag; the HIV-2EU v4 rule set is itself sparse (83.1% of the measured ChEMBL panel unscored; no protease rules for 6 of 8 drugs), so the comparator may understate what a rule-based expert does in practice. The clinical validation is secondary, its target is a rule-derived score that is zero for 93.1% of rows, and the same-space zero-shot model correlates more strongly within every drug even though the transfer model has the higher pooled R. All data are published third-party assays, no new wet-lab experiments were performed, and no prospective validation is reported. Finally, the transfer model is sensitive to the grouped protocol: GroupKFold(5) by sequence gave 0.3789 while leave-one-sequence-out refitting gave 0.5312, reflecting how few unique sequences underlie the 160-row panel; neither estimate exceeds the rule.</p>
+
+<!-- ================= CONCLUSIONS ================= -->
+<h2>5 Conclusions</h2>
+
+<p>Sequence-based models add value to HIV-2 protease-inhibitor resistance interpretation where the measured evidence is structured enough to learn from. On the Raugi 2026 panel, a Ridge model with mutation-by-drug interactions predicted measured darunavir and lopinavir susceptibility (leave-one-clone-out R = 0.780) and external patient-derived phenotypes (R = 0.758), above an additive model (0.653) and the HIV-2EU v4 rule (0.556). Cross-species transfer from HIV-1 remains feasible in principle (within-HIV-1 R = 0.7387; zero-shot R = 0.5163), but the apparent advantage of the transfer fine-tune over the rule did not survive sequence-grouped evaluation (0.3789 grouped; 0.5312 leave-one-sequence-out; rule 0.4724) and is withdrawn. Rule-based interpretation is silent on most HIV-2 sequence space (93.1% of clinical rows score zero; 83.1% of a measured panel unscored by HIV-2EU v4; 5 of 37 mutations recognised; no protease rules for 6 of 8 drugs). The immediate priorities are validation on natural HIV-2 isolates, extension to other protease inhibitors, and prospective testing against measured phenotypes.</p>
+
+<!-- ================= DECLARATIONS ================= -->
+<div class="decl">
+<h2>Declarations</h2>
+
+<h3>Ethics approval and consent to participate</h3>
+<p>All data analysed in this study are previously published third-party assays. No new human participants or animals were involved, and no new human or animal work was performed. Ethics approval and consent to participate were therefore not required.</p>
+
+<h3>Consent for publication</h3>
+<p>Not applicable. This manuscript reports no individual person's data in any form.</p>
+
+<h3>Availability of data and materials</h3>
+<p>All code, curated datasets, model definitions and result manifests required to reproduce every table in this article are openly available at <a href="https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1">https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1</a>. The repository documents the software environment, records checksums of all input data, and provides instructions that regenerate every reported number, including the sequence-grouped reanalysis and the Raugi panel analysis. The third-party assay data are available from their original sources: the Stanford HIV Drug Resistance Database, ChEMBL (targets CHEMBL380 and CHEMBL5074), NCBI GenBank/Protein, and the Raugi et al. supplementary tables, under the terms of those resources.</p>
+
+<h3>Competing interests</h3>
+<p>The author declares that he has no competing interests.</p>
+
+<h3>Funding</h3>
+<p>This research received no specific grant from any funding agency in the public, commercial or not-for-profit sectors.</p>
+
+<h3>Authors' contributions</h3>
+<p>NJS conceived the study, curated the datasets, implemented the models and analyses, performed the statistical evaluation and wrote the manuscript. The author read and approved the final manuscript.</p>
+
+<h3>Acknowledgements</h3>
+<p>The author thanks Dr. Vasavi (Department of Artificial Intelligence &amp; Engineering, Amrita Vishwa Vidyapeetham, Bengaluru) for project guidance and mentorship. This work was conducted as part of the B.Tech Artificial Intelligence and Engineering curriculum at Amrita Vishwa Vidyapeetham, Bengaluru campus. Computational resources were provided by the Department of Artificial Intelligence &amp; Engineering research computing facility.</p>
+</div>
+
+<!-- ================= REFERENCES ================= -->
+<h2>References</h2>
+<div class="refs">
+<p>[1] Moranguinho I, Taveira N, Bartolo I. Antiretroviral treatment of HIV-2 infection: available drugs, resistance pathways, and promising new compounds. <em>Int J Mol Sci</em>. 2023;24(6):5905. doi:10.3390/ijms24065905</p>
+<p>[2] Eholi&eacute; SP, Charpentier C, Diallo Z, Wone AOI, da Silva T&eacute; D, Descamps D, Ekouevi DK. Epidemiology and management of HIV-2. <em>The Lancet HIV</em>. 2026;13(10):e735&ndash;e744. doi:10.1016/S2352-3018(26)00170-0</p>
+<p>[3] Raugi DN, Smith RA, Gottlieb GS, UW-Dakar HIV-2 Study Group. Four amino acid changes in HIV-2 protease confer class-wide sensitivity to protease inhibitors. <em>J Virol</em>. 2016;90(2):1062&ndash;1069. doi:10.1128/JVI.01772-15</p>
+<p>[4] Gon&ccedil;alves P, Lopes I, Martins A, Maia F, Martin F, Borrego P, Antunes F, Valadas E, Palladino C, B&aacute;rtolo I, Taveira N. Longitudinal analysis of HIV-2 proviral DNA reveals archived protease inhibitor resistance and reservoir evolution over eight years. <em>Int J Mol Sci</em>. 2026;27(12):5183. doi:10.3390/ijms27125183</p>
+<p>[5] Tao K, Zhou J, Nagarajan P, Tzou PL, Shafer RW. A comprehensive, manually curated, and web-accessible database of HIV-1 drug resistance. <em>Antiviral Res</em>. 2024;230:105988. doi:10.1016/j.antiviral.2024.105988</p>
+<p>[6] Charpentier C, Berzow D, Le Hingrat Q, et al. HIV-2 EU: supporting standardized HIV-2 drug resistance interpretation, an update. <em>Clin Infect Dis</em>. 2025;81(3):539&ndash;542. doi:10.1093/cid/ciaf110</p>
+<p>[7] Steiner MC, Gibson KM, Crandall KA. Drug resistance prediction using deep learning on HIV-1 sequence data. <em>Viruses</em>. 2020;12(5):560. doi:10.3390/v12050560</p>
+<p>[8] Shen C, Yu X, Harrison RW, Weber IT. Automated prediction of HIV drug resistance from genotype data. <em>BMC Bioinformatics</em>. 2016;17(Suppl 8):278. doi:10.1186/s12859-016-1114-6</p>
+<p>[9] PhenoGenX: a dual-engine, data-driven platform for HIV-1 drug resistance interpretation integrating ensemble machine learning and rule-based algorithms. <em>Research Square</em> preprint rs-9056343/v1, 2026. doi:10.21203/rs.3.rs-9056343/v1 (preprint)</p>
+<p>[10] Riveros Maidana RLB, de Almeida Machado L, Ramos Guimaraes AC. Benchmarking machine learning models for HIV-1 protease inhibitor resistance prediction: impact of data set construction and feature representation. <em>J Chem Inf Model</em>. 2025;65(19):10037&ndash;10053. doi:10.1021/acs.jcim.5c01544</p>
+<p>[11] Farquhar H. Protein language model embeddings improve HIV drug resistance prediction: a comprehensive benchmark with attention-based interpretability. <em>Bioinformatics</em>. 2026;42(5):btag260</p>
+<p>[12] Parbhoo S, Wieser M, Roth V, Doshi-Velez F. Transfer learning from well-curated to less-resourced populations with HIV. <em>Proceedings of the 5th Machine Learning for Healthcare Conference</em>. PMLR. 2020;126:589&ndash;609</p>
+<p>[13] Laville P, Petitjean M, Regad L. Structural impacts of drug-resistance mutations in HIV-2 protease. <em>Molecules</em>. 2021;26(3):611. doi:10.3390/molecules26030611</p>
+<p>[14] Raugi DN, Nixon RS, Smith RA, Hawes SE, Diallo K, Diallo MB, et al. Phenotypic impacts of treatment-selected mutations in HIV-2 protease on darunavir and lopinavir susceptibility: evaluating genotypic HIV-2 drug resistance tools. <em>PLOS Glob Public Health</em>. 2026;6(2):e0005743. doi:10.1371/journal.pgph.0005743</p>
+<p>[15] Hellberg S, Sjostrom M, Skagerberg B, Wold S. Peptide quantitative structure-activity relationships, a multivariate approach. <em>J Med Chem</em>. 1987;30(7):1126&ndash;1135. doi:10.1021/jm00390a003</p>
+<p>[16] Kidera A, Konishi Y, Oka M, Ooi T, Scheraga HA. Statistical analysis of the physical properties of amino acids. <em>J Protein Chem</em>. 1985;4(1):23&ndash;55. doi:10.1007/BF01025492</p>
+<p>[17] Mei H, Liao ZH, Zhou Y, Li SZ. A new set of amino acid descriptors and its application in peptide QSARs. <em>Biopolymers (Peptide Science)</em>. 2005;80(6):775&ndash;786. doi:10.1002/bip.20296</p>
+<p>[18] Breiman L. Random forests. <em>Machine Learning</em>. 2001;45(1):5&ndash;32. doi:10.1023/A:1010933404324</p>
+<p>[19] Hoerl AE, Kennard RW. Ridge regression: biased estimation for nonorthogonal problems. <em>Technometrics</em>. 1970;12(1):55&ndash;67.</p>
+<p>[20] Pedregosa F, Varoquaux G, Gramfort A, et al. Scikit-learn: machine learning in Python. <em>J Mach Learn Res</em>. 2011;12:2825&ndash;2830.</p>
+</div>
+
+</body>
+</html>
