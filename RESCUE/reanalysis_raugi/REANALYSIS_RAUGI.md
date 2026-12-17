@@ -29,7 +29,7 @@ Source: Raugi et al. 2026, PLOS Glob Public Health — raw EC50 table already in
 |---|---|---|---|
 | **LOSO by clone (49 folds)** | **0.780** | 0.808 | 0.708 |
 | GroupKFold(5) by clone | 0.771 | 0.818 | 0.646 |
-| Additive mutations only (no interaction) | 0.66 | 0.754 | 0.555 |
+| Additive mutations only (no interaction) | 0.653 | 0.747 | 0.546 |
 | Stanford-derived rule (same panel) | 0.409 | — | — |
 
 - Clone-level bootstrap 95% CI: [0.687, 0.857].
@@ -44,7 +44,7 @@ Source: Raugi et al. 2026, PLOS Glob Public Health — raw EC50 table already in
 - LOSO holds out the evaluated clone's rows (both drugs) entirely.
 - The gain comes from mutation × drug interaction terms: the same mutation has
   different effects on DRV and LPV (e.g. V47A is LPV-specific), so a shared
-  additive model underfits (0.66) while the interaction model exploits known
+  additive model underfits (0.653) while the interaction model exploits known
   drug-specific mutation effects (0.78).
 
 ## Caveats to state

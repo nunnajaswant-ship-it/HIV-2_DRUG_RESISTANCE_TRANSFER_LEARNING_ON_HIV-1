@@ -99,8 +99,8 @@ DO NOT USE: 0.7018, 0.7015, 0.6779, 0.6887, 0.6872, 0.6910, the seed sweep
   delta R = +0.224, 95% CI 0.101-0.365, P(delta<=0) = 0
 - Stanford-derived rule CI (160 rows): 0.293-0.637
 - 4LL3 resolution 1.95 A; C-alpha RMSD 3S45 vs 4LL3 = 1.09 A (198 C-alpha);
-  pocket-19 subset RMSD 0.585 A (38 C-alpha)
-- Figure captions carry these; no other added values.
+  pocket-19 subset RMSD 0.585 A (38 C-alpha, in the global 198-C-alpha frame; an independent pocket-19 fit gives 0.514 A; neither value is quoted in the manuscripts)
+- These structural values are quoted in Results text; the four submitted figure captions carry statistical numbers only.
 
 ## Additions (v6, verified)
 
@@ -115,3 +115,18 @@ DO NOT USE: 0.7018, 0.7015, 0.6779, 0.6887, 0.6872, 0.6910, the seed sweep
 - Artifacts: RESCUE/reanalysis_grouped_cv/hiv2eu_160row_results.json (script hiv2eu_160row_compare.py,
   arrays grouped_arrays.npz); RESCUE/reanalysis_raugi/paired_bootstrap_results.json
   (script paired_bootstrap.py; raugi_pred_rows.json).
+
+
+## Additions (v7, verified)
+
+- Raugi-panel HIV-2EU v4 sensitivity: ordinal score on the 98 rows R = 0.620 (DRV 0.614, LPV 0.659);
+  any-level-positive binary 0.586; delta model minus ordinal = +0.160 (95% CI 0.055-0.270, clone-level
+  paired bootstrap); the headline 0.556 is resistance-level-only binary (possible counted negative).
+- HIV-2EU ordinal 80-row sensitivity: 19 sequences / 38 sequence-drug cells, 8 sequences non-zero;
+  drop-one-sequence R 0.594-0.685, delta 0.305-0.422 (0/19 negative); sequence-drug-cell R 0.687 vs
+  transfer 0.312; any-level binary 0.673; ordinal Spearman 0.674.
+- Additive-only baseline artifact: additive_baseline.json (21 features, Ridge alpha 0.1, LOSO)
+  R = 0.6528 (DRV 0.747, LPV 0.546).
+- Stanford HIVdb source citation is Rhee et al. 2003 (Nucleic Acids Res 31:298-303, doi:10.1093/nar/gkg100),
+  replacing Tao 2024 in the HIVDB-source reference slot.
+- 83.1% split wording: 53/80 rows "match no HIV-2EU v4 rule for that drug".

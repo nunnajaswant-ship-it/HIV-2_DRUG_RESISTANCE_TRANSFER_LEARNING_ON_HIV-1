@@ -1,0 +1,9 @@
+{
+  "model": "additive-only Ridge(alpha=0.1), mutation indicators + drug indicator, no interactions",
+  "n_features": 21,
+  "n_rows": 98,
+  "n_clones": 49,
+  "loso_pooled_r": 0.6527932260172854,
+  "loso_drv_r": 0.7473824445982618,
+  "loso_lpv_r": 0.5464000526261372
+}

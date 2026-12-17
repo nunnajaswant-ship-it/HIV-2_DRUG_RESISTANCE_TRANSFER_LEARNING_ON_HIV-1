@@ -59,7 +59,12 @@ rows = [
 fig, ax = plt.subplots(figsize=(6.6, 4.4))
 yy = np.arange(len(rows))[::-1]
 for y, (lab, r, ci) in zip(yy, rows):
-    c = "#2ca02c" if "Raugi" in lab or "External" in lab else ("#999999" if "rule" in lab else "#1f77b4")
+    if "panel model" in lab or "External" in lab:
+        c = "#2ca02c"
+    elif "rule" in lab:
+        c = "#999999"
+    else:
+        c = "#1f77b4"
     ax.plot([r], [y], "o", color=c, ms=6)
     if ci:
         ax.plot([ci[0], ci[1]], [y, y], color=c, lw=1.6)
@@ -78,8 +83,9 @@ vals = [93.1, 83.1, 72.5, 75.0]
 a.bar(range(4), vals, color=["#4c72b0", "#dd8452", "#55a868", "#c44e52"])
 a.set_xticks(range(4)); a.set_xticklabels(labs, fontsize=8)
 a.set_ylim(0, 100); a.set_ylabel("% of rows (or drugs)")
+lab_txt = ["93.1", "83.1", "72.5", "75.0 (6/8)"]
 for i, v in enumerate(vals):
-    a.text(i, v + 1.5, f"{v:.1f}", ha="center", fontsize=8)
+    a.text(i, v + 1.5, lab_txt[i], ha="center", fontsize=8)
 a.tick_params(axis="x", length=0)
 
 b.bar([0, 1], [5, 3], color=["#dd8452", "#55a868"])
