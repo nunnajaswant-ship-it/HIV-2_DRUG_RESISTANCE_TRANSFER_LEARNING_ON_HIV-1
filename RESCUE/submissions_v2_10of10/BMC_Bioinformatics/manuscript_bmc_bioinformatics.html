@@ -130,7 +130,7 @@ td.l, th.l { text-align: left; }
 <!-- ================= RESULTS ================= -->
 <h2>3 Results</h2>
 
-<p>The evidence summarised below is displayed in Figures 1&ndash;4.</p>
+<p>The evidence summarised below is displayed in Figures 1&ndash;4. Paired clone bootstrap for the Raugi-panel model minus the HIV-2EU v4 rule: delta R = +0.224 (95% CI 0.101&ndash;0.365); external R = 0.758 (95% CI 0.298&ndash;0.938).</p>
 <h3>3.1 Within-HIV-1 performance and zero-shot transfer</h3>
 
 <p>Within-HIV-1 grouped cross-validation, with 95%-identity clusters as groups, gave R = 0.7387 &plusmn; 0.0472. Applying the frozen HIV-1 models to the 137-row HIV-2 ChEMBL panel without any HIV-2 training data (zero-shot) gave R = 0.5163 (95% CI [0.400, 0.627]), Spearman &rho; = 0.5247 and RMSE = 1.599. A positive zero-shot correlation shows that sequence-derived physicochemical signal transfers across the species boundary; it does not by itself establish usefulness relative to rule-based interpretation.</p>
@@ -295,7 +295,7 @@ td.l, th.l { text-align: left; }
 </figure>
 <figure class="figure">
 <img src="../figures/fig4_evidence_summary.png" alt="Evidence summary" style="max-width:100%; height:auto;">
-<figcaption><strong>Figure 4.</strong> Where the evidence stands. Left to right: the transfer-versus-rule difference under sequence-grouped CV (R = 0.3789 vs 0.4724, delta R = -0.094); the Raugi-panel model minus the HIV-2EU v4 rule (0.780 minus 0.556); and the external R (0.758, n = 12).</figcaption>
+<figcaption><strong>Figure 4.</strong> Difference in Pearson R with 95% confidence intervals. Top: transfer model versus the rule under sequence-grouped CV (delta R = -0.094, 95% CI -0.255 to 0.120). Bottom: Raugi-panel model minus the HIV-2EU v4 rule (delta R = +0.224, 95% CI 0.101 to 0.365; clone-level paired bootstrap).</figcaption>
 </figure>
 </section>
 

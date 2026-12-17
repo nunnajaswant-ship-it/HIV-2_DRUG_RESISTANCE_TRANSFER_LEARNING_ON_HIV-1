@@ -90,3 +90,14 @@ DO NOT USE: 0.7018, 0.7015, 0.6779, 0.6887, 0.6872, 0.6910, the seed sweep
 
 - 3S45 = HIV-2 protease + amprenavir, 1.51 A; 3EBZ = HIV-2 protease +
   darunavir, 1.20 A; C-alpha fold conservation 1.09 A over 198 C-alpha.
+
+
+## Additions (v4, verified)
+
+- external R CI (clone bootstrap, 6 clones): 95% CI 0.298-0.938
+- paired clone bootstrap, Raugi-panel model minus HIV-2EU v4 rule:
+  delta R = +0.224, 95% CI 0.101-0.365, P(delta<=0) = 0
+- Stanford-derived rule CI (160 rows): 0.293-0.637
+- 4LL3 resolution 1.95 A; C-alpha RMSD 3S45 vs 4LL3 = 1.09 A (198 C-alpha);
+  pocket-19 subset RMSD 0.585 A (38 C-alpha)
+- Figure captions carry these; no other added values.
