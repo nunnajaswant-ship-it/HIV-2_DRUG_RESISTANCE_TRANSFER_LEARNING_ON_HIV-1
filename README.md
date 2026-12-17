@@ -200,3 +200,8 @@ Released under the MIT License — see `LICENSE`.
 ## Contact
 
 Nunna Jaswanth Sriram — `bl.sc.u4aie24029@bl.students.amrita.edu`
+
+
+## Data licence
+
+Code is MIT. Bundled data carry their sources' terms; see [DATA_LICENSE.md](DATA_LICENSE.md).

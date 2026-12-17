@@ -66,7 +66,7 @@ td.l, th.l { text-align: left; }
 
 <p>Machine learning for drug-resistance prediction has concentrated on HIV-1. Deep and classical models have been benchmarked on HIV-1 protease data [7,8], ensemble systems have been trained on large HIV-1 clinical isolate collections [9], and dataset construction and feature representation materially change reported performance [10]. Protein language model embeddings have recently been benchmarked for HIV-1 resistance prediction [11]. Transfer learning has been applied within HIV-1, for example to carry genotypic signal from well-resourced to less-resourced populations [12], but we are not aware of a published cross-species transfer model from HIV-1 to HIV-2 or of a published machine-learning predictor of HIV-2 protease-inhibitor resistance.</p>
 
-<p>The two proteases diverge extensively in sequence yet share a closely similar fold: the HIV-2 protease structures 3S45 (with amprenavir, 1.51 &Aring;) and 3EBZ (with darunavir, 1.20 &Aring;) show the canonical retroviral protease architecture, and C&alpha; fold conservation between HIV-1 and HIV-2 proteases is 1.09 &Aring; over 198 C&alpha; atoms [13]. This asymmetry, a divergent surface around a conserved active site, is what makes sequence-based cross-species modelling plausible and, at the same time, what bounds it.</p>
+<p>The two proteases diverge extensively in sequence yet share a closely similar fold: the HIV-2 protease structures 3S45 (with amprenavir, 1.51 &Aring;) and 3EBZ (with darunavir, 1.20 &Aring;) show the canonical retroviral protease architecture, and C&alpha; fold conservation between HIV-1 and HIV-2 proteases is 1.09 &Aring; over 198 C&alpha; atoms (HIV-2 3S45 versus HIV-1 4LL3, 1.95 &Aring;) [13]. This asymmetry, a divergent surface around a conserved active site, is what makes sequence-based cross-species modelling plausible and, at the same time, what bounds it.</p>
 
 <p>This study reports a leakage-corrected, sequence-based analysis of HIV-2 protease-inhibitor resistance with three parts. First, we benchmark cross-species transfer from HIV-1 to HIV-2 on measured binding free energy and show that an earlier apparent advantage over rule-based interpretation was an artefact of row-level cross-validation, with no superiority under sequence-grouped evaluation. Second, we develop and validate a mutation-by-drug interaction model on the Raugi 2026 panel of site-directed HIV-2 protease mutants, compared against additive and rule-based baselines. Third, we audit how much of HIV-2 sequence space rule-based interpretation actually covers, using both a Stanford-derived engine and the official HIV-2EU v4 rules.</p>
 
@@ -130,6 +130,7 @@ td.l, th.l { text-align: left; }
 <!-- ================= RESULTS ================= -->
 <h2>3 Results</h2>
 
+<p>The evidence summarised below is displayed in Figures 1&ndash;4.</p>
 <h3>3.1 Within-HIV-1 performance and zero-shot transfer</h3>
 
 <p>Within-HIV-1 grouped cross-validation, with 95%-identity clusters as groups, gave R = 0.7387 &plusmn; 0.0472. Applying the frozen HIV-1 models to the 137-row HIV-2 ChEMBL panel without any HIV-2 training data (zero-shot) gave R = 0.5163 (95% CI [0.400, 0.627]), Spearman &rho; = 0.5247 and RMSE = 1.599. A positive zero-shot correlation shows that sequence-derived physicochemical signal transfers across the species boundary; it does not by itself establish usefulness relative to rule-based interpretation.</p>
@@ -262,7 +263,7 @@ td.l, th.l { text-align: left; }
 <p>Not applicable. This manuscript reports no individual person's data in any form.</p>
 
 <h3>Availability of data and materials</h3>
-<p>All code, curated datasets, model definitions and result manifests required to reproduce every table in this article are openly available at <a href="https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1">https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1</a>. The repository documents the software environment, records checksums of all input data, and provides instructions that regenerate every reported number, including the sequence-grouped reanalysis and the Raugi panel analysis. The third-party assay data are available from their original sources: the Stanford HIV Drug Resistance Database, ChEMBL (targets CHEMBL380 and CHEMBL5074), NCBI GenBank/Protein, and the Raugi et al. supplementary tables, under the terms of those resources.</p>
+<p>All code, curated datasets, model definitions and result manifests required to reproduce every table in this article are openly available at <a href="https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1">https://github.com/nunnajaswant-ship-it/HIV-2_DRUG_RESISTANCE_TRANSFER_LEARNING_ON_HIV-1</a>. The repository documents the software environment, records checksums of all input data, and provides instructions that regenerate every reported number, including the sequence-grouped reanalysis and the Raugi panel analysis. The third-party assay data are available from their original sources: the Stanford HIV Drug Resistance Database, ChEMBL (targets CHEMBL380 and CHEMBL5074), NCBI GenBank/Protein, and the Raugi et al. supplementary tables, under the terms of those resources. Data attribution and licences: ChEMBL data are (c) EMBL-EBI, licensed CC BY-SA (Gaulton et al., Nucleic Acids Res 2017); the Raugi et al. 2026 clone-panel data are (c) 2026 Raugi et al., CC BY 4.0, values re-tabulated; see DATA_LICENSE.md in the repository.</p>
 
 <h3>Competing interests</h3>
 <p>The author declares that he has no competing interests.</p>
@@ -278,6 +279,26 @@ td.l, th.l { text-align: left; }
 </div>
 
 <!-- ================= REFERENCES ================= -->
+<section id="figures">
+<h2>Figures</h2>
+<figure class="figure">
+<img src="../figures/fig1_raugi_pred_vs_observed.png" alt="Predicted versus observed binding free energy on the Raugi panel" style="max-width:100%; height:auto;">
+<figcaption><strong>Figure 1.</strong> Predicted versus observed binding free energy on the Raugi 2026 panel. Filled points are leave-one-clone-out predictions (49 clones, 98 clone-by-drug rows; pooled R = 0.780, 95% CI 0.687-0.857; DRV 0.808, LPV 0.708). Open diamonds are the six patient-derived external clones (n = 12; R = 0.758). The dashed line is the identity line.</figcaption>
+</figure>
+<figure class="figure">
+<img src="../figures/fig2_benchmark_forest.png" alt="Correlation by evaluation" style="max-width:100%; height:auto;">
+<figcaption><strong>Figure 2.</strong> Correlation by evaluation. Points are Pearson R and bars are 95% confidence intervals where available: within-HIV-1 grouped CV 0.7387; zero-shot 0.5163 (0.400-0.627); transfer grouped CV 0.3789 (0.146-0.629); transfer LOSO refit 0.5312 (0.322-0.737); Stanford-derived rule 0.4724 (0.293-0.637); HIV-2EU v4 rule 0.556; Raugi-panel model 0.780 (0.687-0.857); external 0.758 (0.298-0.938). The dotted line marks the rule R = 0.4724.</figcaption>
+</figure>
+<figure class="figure">
+<img src="../figures/fig3_coverage_audit.png" alt="Rule coverage audit" style="max-width:100%; height:auto;">
+<figcaption><strong>Figure 3.</strong> Rule coverage audit. Left: percentage of clinical rows with penalty zero (93.1%), measured panel unscored by HIV-2EU v4 (83.1%), measured panel rule-zero under the Stanford-derived table (72.5%), and clinical drugs with no HIV-2EU protease rule (6 of 8). Right: number of the 37 observed mutations recognised by HIV-2EU v4 (5 of 37) and by the Stanford-derived table (3 of 37).</figcaption>
+</figure>
+<figure class="figure">
+<img src="../figures/fig4_evidence_summary.png" alt="Evidence summary" style="max-width:100%; height:auto;">
+<figcaption><strong>Figure 4.</strong> Where the evidence stands. Left to right: the transfer-versus-rule difference under sequence-grouped CV (R = 0.3789 vs 0.4724, delta R = -0.094); the Raugi-panel model minus the HIV-2EU v4 rule (0.780 minus 0.556); and the external R (0.758, n = 12).</figcaption>
+</figure>
+</section>
+
 <h2>References</h2>
 <div class="refs">
 <p>[1] Moranguinho I, Taveira N, Bartolo I. Antiretroviral treatment of HIV-2 infection: available drugs, resistance pathways, and promising new compounds. <em>Int J Mol Sci</em>. 2023;24(6):5905. doi:10.3390/ijms24065905</p>
