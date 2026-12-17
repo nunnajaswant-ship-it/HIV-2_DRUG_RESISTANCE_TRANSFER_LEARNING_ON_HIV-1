@@ -1,0 +1,61 @@
+{
+  "rows_scored": 80,
+  "drugs_scored": [
+    "DRV",
+    "LPV"
+  ],
+  "hiv2eu_ordinal_r": 0.634510921048923,
+  "hiv2eu_ordinal_r_drv": 0.6532946696275128,
+  "hiv2eu_ordinal_r_lpv": 0.6326735203500423,
+  "hiv2eu_ordinal_nonzero": 27,
+  "hiv2eu_ordinal_ci": [
+    0.4677562647138904,
+    0.7767979925038266
+  ],
+  "ordinal_counts": {
+    "DRV": {
+      "0": 28,
+      "1": 2,
+      "2": 10
+    },
+    "LPV": {
+      "0": 25,
+      "1": 4,
+      "2": 11
+    }
+  },
+  "transfer_grouped_r_same80": 0.2485825029864462,
+  "stanford_rule_r_same80": 0.41013345637096665,
+  "delta_h2eu_minus_transfer": {
+    "point": 0.3859284180624768,
+    "ci": [
+      0.13822939939587148,
+      0.5604909990985192
+    ]
+  },
+  "delta_h2eu_minus_stanford": {
+    "point": 0.22437746467795638,
+    "ci": [
+      0.10900337174201696,
+      0.3419034789745556
+    ]
+  },
+  "delta_transfer_minus_stanford": {
+    "point": -0.16155095338452044,
+    "ci": [
+      -0.4073238192558973,
+      0.14350412536517013
+    ]
+  },
+  "unscored_split": {
+    "rows_no_rule_drug": 80,
+    "rows_no_match": 53,
+    "pct_no_rule_drug": 50.0,
+    "pct_no_match": 33.1
+  },
+  "bootstrap": {
+    "B": 5000,
+    "seed": 42,
+    "resampling": "sequence-cluster paired percentile bootstrap (19 sequences)"
+  }
+}

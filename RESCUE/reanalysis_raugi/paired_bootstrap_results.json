@@ -1,0 +1,25 @@
+{
+  "n_rows": 98,
+  "n_clones": 49,
+  "r_model_loso": 0.780209667847293,
+  "r_hiv2eu_binary": 0.5562308136323817,
+  "delta_r": 0.22397885421491126,
+  "ci_delta": [
+    0.10088453288937733,
+    0.364608380392339
+  ],
+  "p_delta_le_0": 0.0,
+  "n_boot_valid": 5000,
+  "r_external": 0.7582678323339732,
+  "ci_external": [
+    0.29836617042070723,
+    0.9378097570117161
+  ],
+  "n_external_clones": 6,
+  "n_external_values": 12,
+  "bootstrap": {
+    "B": 5000,
+    "seed": 42,
+    "resampling": "clone-level percentile bootstrap"
+  }
+}

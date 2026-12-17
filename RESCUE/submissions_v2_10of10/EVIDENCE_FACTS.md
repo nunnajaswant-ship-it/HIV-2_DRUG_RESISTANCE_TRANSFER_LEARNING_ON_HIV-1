@@ -101,3 +101,17 @@ DO NOT USE: 0.7018, 0.7015, 0.6779, 0.6887, 0.6872, 0.6910, the seed sweep
 - 4LL3 resolution 1.95 A; C-alpha RMSD 3S45 vs 4LL3 = 1.09 A (198 C-alpha);
   pocket-19 subset RMSD 0.585 A (38 C-alpha)
 - Figure captions carry these; no other added values.
+
+## Additions (v6, verified)
+
+- HIV-2EU v4 ordinal (0/1/2) on the 80 applicable 160-panel rows (DRV, LPV):
+  R = 0.6345 (DRV 0.653, LPV 0.633; 27/80 non-zero; sequence-cluster CI 0.468-0.777).
+- On the same 80 rows: transfer grouped model R = 0.2486; Stanford-derived table R = 0.4101.
+- Paired sequence-cluster bootstrap: HIV-2EU v4 minus transfer delta R = +0.386
+  (95% CI 0.138-0.561); HIV-2EU v4 minus Stanford-derived delta R = +0.224 (95% CI 0.109-0.342).
+- 83.1% unscored split: 50.0 pp no HIV-2EU rule (ATV, SQV); 33.1 pp no match (53/80 DRV/LPV rows).
+- Clone accounting: 54 constructed (21 single, 33 combination), 49 assayed; 8 patient-derived
+  constructed, 6 assayed.
+- Artifacts: RESCUE/reanalysis_grouped_cv/hiv2eu_160row_results.json (script hiv2eu_160row_compare.py,
+  arrays grouped_arrays.npz); RESCUE/reanalysis_raugi/paired_bootstrap_results.json
+  (script paired_bootstrap.py; raugi_pred_rows.json).

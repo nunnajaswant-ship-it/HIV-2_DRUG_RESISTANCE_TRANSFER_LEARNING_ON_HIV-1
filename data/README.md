@@ -7,7 +7,7 @@ modification is detectable.
 | File | Rows | SHA-256 |
 |---|---|---|
 | `STANFORD_HIV1_GENUINE.csv` | 5,683 | `692e3d2b3ffcd43bd186458a97a9b572c7b6c9f0287ff9f51f3aeb75bcca9ab0` |
-| `HIV2_PROTEASE_ML_READY_DATASET.csv` | 320 | `7f34b7a2b467e5eadd2e02aa3ee141a749e93aa4cd99145858b9dafded9b093d` |
+| `HIV2_PROTEASE_ML_READY_DATASET.csv` | 321 | `7f34b7a2b467e5eadd2e02aa3ee141a749e93aa4cd99145858b9dafded9b093d` |
 | `HIV2_CLINICAL_ML_READY_FLAT.csv` | 5,232 | `ca49109932254c0b33fc675c59b3749461322d77b6970bdf8c370060f5c2b637` |
 
 > **Note on the clinical file.** The original working file carries ~3,600 pre-computed
@@ -33,7 +33,7 @@ because they are not data.
 
 ### `HIV2_PROTEASE_ML_READY_DATASET.csv` — HIV-2 cross-species panel
 HIV-2 protease–phenotype assays curated from ChEMBL targets **CHEMBL380** and **CHEMBL5074**
-(320 rows; 137 pass the legacy zero-shot filter of assay type ∈ {IC50, KI, KD} with
+(321 rows; 137 pass the legacy zero-shot filter of assay type ∈ {IC50, KI, KD} with
 `ΔG ∈ [−20, 0] kcal/mol`). Forty rows per drug are available for the four common protease
 inhibitors (atazanavir, darunavir, lopinavir, saquinavir), giving the 160-row transfer
 fine-tune panel.
