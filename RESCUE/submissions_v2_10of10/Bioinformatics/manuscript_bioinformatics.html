@@ -104,7 +104,7 @@ sup { font-size: 7pt; }
 <p class="table-note">The original row-level KFold estimate is withdrawn because 148/160 (92.5%) of test rows shared a sequence with the training fold. Confidence intervals are sequence-grouped bootstrap intervals for the single fitted model.</p>
 
 <h3>3.3 Mutation-by-drug model on the Raugi 2026 panel</h3>
-<p>On the Raugi 2026 panel (49 clones; 98 measured darunavir and lopinavir EC50 rows), the Ridge mutation-by-drug model reached leave-one-clone-out pooled R=0.7802, with 0.8083 for darunavir and 0.7084 for lopinavir. GroupKFold(5) by clone gave 0.7708. The clone bootstrap 95% CI was [0.687, 0.857]; drop-one-clone estimates ranged from 0.764 to 0.803; and the permutation p-value was 0.0005 (Table 3). An additive-only model without mutation-by-drug interactions reached 0.653.</p>
+<p>On the Raugi 2026 panel (49 clones; 98 measured darunavir and lopinavir EC50 rows), the Ridge mutation-by-drug model reached leave-one-clone-out pooled R=0.7802, with 0.8083 for darunavir and 0.7084 for lopinavir. GroupKFold(5) by clone gave 0.7708. The clone bootstrap 95% CI was [0.687, 0.857]; drop-one-clone estimates ranged from 0.764 to 0.803; and the permutation p-value was 0.0005 (Table 3; clone-block label permutation against the fixed out-of-fold predictions). An additive-only model without mutation-by-drug interactions reached 0.653.</p>
 <p>On the external patient-derived set of 6 clones (n=12 values), the model reached R=0.758 (darunavir 0.666; lopinavir 0.904). Rule-based comparators on the Raugi panel were lower: the Stanford-derived table scored 0.4088 (nonzero for 41/98 rows) and HIV-2EU v4 scored 0.556 (darunavir 0.573; lopinavir 0.565; flagged 16/49 and 17/49 clone-drug pairs).</p>
 
 <p class="table-caption"><strong>Table 3.</strong> Mutation-by-drug model and rule comparators on the Raugi 2026 49-clone panel (98 measured rows) and the 6-clone patient-derived external set (12 values).</p>
@@ -193,7 +193,7 @@ sup { font-size: 7pt; }
 <p>Riveros Maidana RLB, de Almeida Machado L, Ramos Guimar&atilde;es AC (2025) Benchmarking machine learning models for HIV-1 protease inhibitor resistance prediction: impact of data set construction and feature representation. <em>J Chem Inf Model</em> 65:10037-10053. doi:10.1021/acs.jcim.5c01544</p>
 <p>Shen C, Yu X, Harrison RW, Weber IT (2016) Automated prediction of HIV drug resistance from genotype data. <em>BMC Bioinformatics</em> 17(Suppl 8):278. doi:10.1186/s12859-016-1114-6</p>
 <p>Steiner MC, Gibson KM, Crandall KA (2020) Drug resistance prediction using deep learning on HIV-1 sequence data. <em>Viruses</em> 12:560. doi:10.3390/v12050560</p>
-<p>Tao K, Zhou J, Nagarajan P, Tzou PL, Shafer RW (2024) A comprehensive, manually curated, and web-accessible database of HIV-1 drug resistance. <em>Antiviral Res</em> 230:105988. doi:10.1016/j.antiviral.2024.105988</p>
+<p>Tao K, Zhou J, Nagarajan P, Tzou PL, Shafer RW (2024) Comprehensive database of HIV mutations selected during antiretroviral in vitro passage experiments. <em>Antiviral Res</em> 230:105988. doi:10.1016/j.antiviral.2024.105988</p>
 </div>
 
 </body>
